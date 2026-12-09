@@ -1,0 +1,160 @@
+/* =============================================================================
+   CV global styles — shared page styles (palette, sheet, base typography)
+   Component-only styles live in each .astro file, in its own style block.
+   ============================================================================= */
+
+/* --- CUSTOMIZE ----------------------------------------------------------------
+   Change colors and fonts to make your CV stand out.
+   Card border/bg → Card.astro. Photo border → SectionProfile.astro.
+   Per-card border: pass borderColor="var(--blue)" or borderColor="#5a96d4"
+   -------------------------------------------------------------------------- */
+
+:root {
+	/* Fonts */
+	--font-title: 'Fredoka', sans-serif; /* headings */
+	--font-body: 'Patrick Hand', sans-serif; /* body text */
+	--font-hand: 'Caveat', cursive; /* handwritten accents */
+
+	/* Theme palette — names are easy to read.
+	   --purple = light decorative; --*-text / darker accents = WCAG AAA (≥7:1). */
+	--paper: #fffdfa; /* sheet background */
+	--grid: #ebe6ee; /* notebook lines */
+	--page: #f3eef2; /* page surround */
+	--ink: #2b2b3a; /* body text */
+	--link: #0b3d91; /* links (AAA) */
+
+	--purple: #9b6fd0; /* light accent — decoration */
+	--purple-text: #5a4079; /* text / badges on soft — AAA */
+	--purple-soft: #efe6f7; /* soft purple backgrounds */
+	--purple-focus: #3d2b54; /* darker focus ring */
+	--pink: #864256; /* pink accent (AAA) */
+	--green: #305832; /* AAA on soft green + white badges */
+	--blue: #305173; /* AAA on soft blue + white badges */
+	--orange: #6a451d; /* AAA on soft orange + white badges */
+	--teal: #21615b; /* AAA */
+	--yellow: #ffe566; /* highlighter (use with --ink) */
+
+	/* Layout helpers */
+	--content-width: 40rem;
+	--space: 1.25rem;
+}
+
+/* --- DO NOT EDIT (unless challenge) -----------------------------------------
+   Page shell, notebook background, shared section titles.
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+body {
+	margin: 0;
+	min-height: 100%;
+	font-family: var(--font-body);
+	font-size: 1.15rem;
+	line-height: 1.5;
+	color: var(--ink);
+	background-color: var(--page);
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--font-title);
+	font-weight: 700;
+	line-height: 1.2;
+	margin: 0 0 0.5rem;
+}
+
+/* US 5 — underline h2 with the same violet as the job title */
+h2 {
+	text-decoration: underline;
+	text-decoration-color: var(--purple-text);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+
+p {
+	margin: 0 0 0.75rem;
+}
+
+a {
+	color: var(--link);
+}
+
+a:hover {
+	text-decoration-thickness: 2px;
+}
+
+/* Main CV sheet — flex column stack; section spacing via gap */
+.cv-sheet {
+	position: relative;
+	overflow: visible;
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--space) * 2);
+	max-width: var(--content-width);
+	margin: var(--space) auto;
+	padding: calc(var(--space) * 1.5);
+	/* Notebook paper look */
+	background-color: var(--paper); /* #fffdfa — cream sheet */
+	background-image:
+		linear-gradient(var(--grid) 1px, transparent 1px),
+		/* horizontal lines */
+		linear-gradient(90deg, var(--grid) 1px, transparent 1px); /* vertical lines */
+	background-size: 24px 24px;
+	border: 0.5px solid var(--grid);
+}
+
+/* Notebook rings — decorative only (::before, not in the accessibility tree).
+   Four binder rings; colors use --purple-text / --purple-focus (same violet as job title).
+   Hidden on mobile. */
+.cv-sheet::before {
+	content: '';
+	position: absolute;
+	/* Room for stroke outside the sheet (left + bottom were clipping) */
+	left: -44px;
+	top: 0;
+	bottom: 0;
+	width: 88px;
+	pointer-events: none;
+	overflow: visible;
+	/*
+	  SVG padded so thick stroke isn’t clipped left/bottom.
+	  Paper edge at x=44 (matches left:-44px). Tip closed a bit; bottom under sheet.
+	*/
+	--ring: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='88' height='48' viewBox='0 0 88 48'><defs><linearGradient id='g' x1='1' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23efe6f7'/><stop offset='35%' stop-color='%239b6fd0'/><stop offset='70%' stop-color='%235a4079'/><stop offset='100%' stop-color='%233d2b54'/></linearGradient><linearGradient id='shine' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23ffffff' stop-opacity='0.9'/><stop offset='45%' stop-color='%23ffffff' stop-opacity='0.15'/><stop offset='100%' stop-color='%23ffffff' stop-opacity='0'/></linearGradient><clipPath id='sheet'><path d='M0 0 H88 V26 H44 V48 H0 Z'/></clipPath></defs><circle cx='70' cy='25' r='7' fill='%238a8490' stroke='%235a4079' stroke-width='1.25'/><g clip-path='url(%23sheet)'><path d='M70 25 A 28 12 0 1 0 70 34' fill='none' stroke='%235a4079' stroke-width='11' stroke-linecap='butt' opacity='0.35'/><path d='M70 25 A 28 12 0 1 0 70 34' fill='none' stroke='url(%23g)' stroke-width='9' stroke-linecap='butt'/><path d='M70 25 A 28 12 0 1 0 70 34' fill='none' stroke='url(%23shine)' stroke-width='3.5' stroke-linecap='butt'/></g></svg>");
+	background-image: var(--ring), var(--ring), var(--ring), var(--ring);
+	background-repeat: no-repeat;
+	background-size: 88px 48px;
+	background-position:
+		left 14%,
+		left 38%,
+		left 62%,
+		left 86%;
+}
+
+@media (max-width: 40rem) {
+	.cv-sheet::before {
+		display: none;
+	}
+}
+
+.section-title {
+	font-size: 1.4rem; /* section h2 */
+	color: var(--ink);
+	margin-bottom: 0;
+}

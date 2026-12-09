@@ -1,0 +1,122 @@
+---
+/**
+ * Pill — rounded link used in the navbar (and reusable elsewhere).
+ *
+ * Pass a nav link; label and href come from it.
+ * Optional link.confetti is passed to fireConfetti() on click.
+ * No confetti prop → no confetti.
+ *
+ * fireConfetti is global (scripts/cv-global-actions.js) — no import needed.
+ *
+ * Bonus — add confetti on a link in src/data/cv-raw-data.json (JSON has no comments,
+ * so the example lives here). Copy into a navigationElement entry:
+ *
+ * {
+ *   "label": "About",
+ *   "href": "#about",
+ *   "confetti": { "emojis": ["🎉", "✨", "💥"], "confettiNumber": 80 }
+ * }
+ *
+ * Other options: confettiColors, confettiRadius, emojiSize — see README.
+ */
+import type { PillProps as Props } from '../../types/cv';
+
+const { link } = Astro.props;
+const { label, href, confetti } = link;
+
+const fireConfetti = confetti
+	? `fireConfetti(${JSON.stringify(confetti)})`
+	: undefined;
+---
+
+<a class="pill" href={href} onclick={fireConfetti}>
+	{label}
+</a>
+
+<style>
+	.pill {
+		/* Center the label inside the pill (horizontal + vertical). */
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		/* Title font, defined in the global styles. */
+		font-family: var(--font-title);
+		/* A bit heavier than normal text. */
+		font-weight: 500;
+		/* Size of the link text. */
+		font-size: 1rem;
+		/* Tight line height, so the pill stays compact. */
+		line-height: 1;
+		/* No underline. */
+		text-decoration: none;
+		/* Same violet as the border / job title. */
+		color: var(--purple-text);
+		/* Very light purple background, like a pill. */
+		background: var(--purple-soft);
+		/* Same violet as the job title — always on, so hover does not shrink the pill. */
+		border: 2px solid var(--purple-text);
+		box-sizing: border-box;
+		/* 999px makes the corners fully round. */
+		border-radius: 999px;
+		/* Space between the text and the edge of the pill. */
+		padding: 0.35rem 0.75rem;
+		/* The link text stays on one line. */
+		white-space: nowrap;
+		/* Smooth change toward the hover look (same idea as DownloadButton). */
+		transition: all 0.2s ease-in-out;
+	}
+
+	/* Section on screen — invert like DownloadButton rest state (dark metallic + white). */
+	.pill[aria-current='true'] {
+		color: #ffffff;
+		text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+		background-image: linear-gradient(
+			160deg,
+			#3d2b54,
+			#5a4079,
+			#7a5aa0,
+			#5a4079,
+			#3d2b54
+		);
+		background-size: 100% 100%;
+		background-position: center;
+		border-color: var(--purple-text);
+		box-shadow:
+			0 3px 6px rgba(0, 0, 0, 0.12),
+			inset 0 -2px 4px rgba(61, 43, 84, 0.45),
+			inset 0 1px 1px rgba(255, 255, 255, 0.35);
+	}
+
+	/* US 5 example 2 — same hover invert as DownloadButton (light purple + black).
+	   Include [aria-current]:hover — attribute selector is more specific than :hover alone. */
+	.pill:hover,
+	.pill:focus-visible,
+	.pill[aria-current='true']:hover,
+	.pill[aria-current='true']:focus-visible {
+		color: #000000;
+		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+		background-image: linear-gradient(
+			160deg,
+			#c4a8de,
+			#efe6f7,
+			#ffffff,
+			#efe6f7,
+			#c4a8de
+		);
+		background-size: 140% 140%;
+		background-position: center;
+		/* Keep the same 2px --purple-text border (no size jump). */
+		border-color: var(--purple-text);
+		box-shadow:
+			0 8px 16px rgba(0, 0, 0, 0.16),
+			inset 0 -2px 4px rgba(90, 64, 121, 0.2),
+			inset 0 1px 1px rgba(255, 255, 255, 0.8);
+	}
+
+	.pill:focus-visible {
+		/* Outline shown for keyboard focus (Tab), not for a mouse click. */
+		outline: 2px solid var(--purple-focus);
+		/* A small gap between the pill and that outline. */
+		outline-offset: 2px;
+	}
+</style>

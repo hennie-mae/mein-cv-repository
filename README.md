@@ -1,0 +1,256 @@
+# Interactive CV — Beginner Course
+
+- **Deployed CV:** [kremstaler-digitalhilfe.github.io/astro-beginner-cv](https://kremstaler-digitalhilfe.github.io/astro-beginner-cv/)
+- **Explanations:** [kremstaler-digitalhilfe.github.io/astro-beginner-cv/structure-explanation](https://kremstaler-digitalhilfe.github.io/astro-beginner-cv/structure-explanation/)
+- **Setup guide** (step-by-step): [courses.kremstaler-digitalhilfe.at — Setup](https://courses.kremstaler-digitalhilfe.at/deutsch/Web-PM_Projekt_Woche/setup-guide.html)
+- **Deploy guide** (GitHub Pages): [courses.kremstaler-digitalhilfe.at — Deploy](https://courses.kremstaler-digitalhilfe.at/deutsch/Web-PM_Projekt_Woche/deploy-guide.html)
+
+## Get started
+
+1. Open this project folder in your terminal.
+2. Install dependencies (needs [Node.js](https://nodejs.org/) installed):
+
+```sh
+npm install
+```
+
+3. Start the local site:
+
+```sh
+npm run dev
+```
+
+4. Open the URL shown in the terminal (usually **http://localhost:4321/astro-beginner-cv**).
+
+The CV is that address. A second page explains Astro and the file structure: **http://localhost:4321/astro-beginner-cv/structure-explanation**.
+
+Other useful commands:
+
+| Command           | Action                                      |
+| :---------------- | :------------------------------------------ |
+| `npm run build`   | Build the site into `./dist/`               |
+| `npm run preview` | Preview the production build locally        |
+
+---
+
+## Structure explanation
+
+**http://localhost:4321/astro-beginner-cv/structure-explanation** — only while `npm run dev` is running.
+
+This page is the `Explanation` component (`src/components/Explanation.astro`), shown by `src/pages/structure-explanation.astro`. German beginner guide in two parts:
+
+1. **Was ist Astro?** — short overview (what Astro is, what it can do, including UI islands from React/Vue/etc.)
+2. **Ein Astro-Bauteil** — where HTML, CSS, and JavaScript go inside one `.astro` file
+
+An illustrated file map shows the four zones, top to bottom:
+
+- **JavaScript between `---`** — only when the page is created (imports, props, variables); not sent as-is to the browser
+- **HTML** — the visible structure; `{ }` drops in a value from the top
+- **CSS in `<style>`** — applies only to this component, not the whole page
+- **JavaScript in `<script>`** — ends up in the finished HTML and runs in the browser
+
+Compare with a commented sample file (**Code anschauen**): [ExampleComponent.astro](https://github.com/kremstaler-digitalhilfe/astro-beginner-cv/blob/main/src/components/ExampleComponent.astro) — learning only, not used on the site.
+
+Each zone also notes when something belongs in a shared/global file instead (e.g. `cv-global-styles.css`). The CV page itself is unchanged.
+
+---
+
+## Project structure
+
+```text
+/
+├── public/
+│   ├── images/me.png     ← your profile photo
+│   ├── images/goal.png   ← used on the structure-explanation page
+│   └── cv-pdf/           ← put your PDF here
+├── src/
+│   ├── data/cv-raw-data.json      ← your CV content (language, titles, aria, lists…)
+│   ├── types/cv.ts       ← data shapes (usually leave alone)
+│   ├── components/
+│   │   ├── Explanation.astro          ← overview + was kommt wohin (DE)
+│   │   ├── ExampleComponent.astro     ← learning sample (not used on the site)
+│   │   ├── sections/                  ← CV page blocks
+│   │   │   ├── SectionProfile.astro
+│   │   │   ├── SectionExperience.astro
+│   │   │   ├── SectionEducation.astro
+│   │   │   ├── SectionKeyFacts.astro
+│   │   │   ├── SectionCvDownload.astro
+│   │   │   └── SectionFooter.astro
+│   │   └── shared/                    ← reusable pieces
+│   │       ├── Navbar.astro
+│   │       ├── Pill.astro
+│   │       ├── Card.astro
+│   │       ├── ProfileContact.astro
+│   │       ├── ProfileQuote.astro
+│   │       ├── Skills.astro
+│   │       ├── SoftSkills.astro
+│   │       ├── Languages.astro
+│   │       ├── GeneralInformation.astro
+│   │       └── DownloadButton.astro   ← PDF button exercise
+│   ├── layouts/Layout.astro
+│   ├── pages/index.astro ← assembles the page from JSON
+│   ├── pages/structure-explanation.astro ← lesson page at /structure-explanation
+│   ├── styles/cv-global-styles.css  ← shared palette + page layout
+│   └── scripts/cv-global-actions.js ← global JS (e.g. fireConfetti)
+└── package.json
+```
+
+| Path | What it is |
+| ---- | ---------- |
+| `src/data/cv-raw-data.json` | All text and lists for the CV (`cvLanguage`, `ariaNavbarLabel`, `sectionTitles`, person, …) |
+| `src/types/cv.ts` | TypeScript shapes for the JSON (do not edit) |
+| `src/components/sections/` | CV sections assembled by `index.astro` |
+| `src/components/shared/` | Smaller reusable pieces (nav, card, skills, …) |
+| `src/pages/structure-explanation.astro` | Lesson page. Open **http://localhost:4321/astro-beginner-cv/structure-explanation** while the dev server is running |
+| `src/styles/cv-global-styles.css` | Shared colors, fonts, page sheet |
+| `src/components/**/*.astro` `<style>` | Styles that belong to one component only (e.g. Card border) |
+| `src/scripts/cv-global-actions.js` | Global JS helpers (e.g. `fireConfetti`) |
+| `public/images/` | Photo files served as `/images/...` |
+| `public/cv-pdf/` | PDF files served as `/cv-pdf/...` |
+
+---
+
+## What you edit
+
+- **`src/data/cv-raw-data.json`** — replace the demo person with your real info; also set `cvLanguage`, `ariaNavbarLabel`, and `sectionTitles` if you change language/labels
+- **`public/images/me.png`** — your photo (keep it small, under 150 KB; write a clear `photo.alt` in JSON)
+- **`src/styles/cv-global-styles.css`** — change colors/fonts in the `CUSTOMIZE` zone (`--purple` for decoration, `--purple-text` for AAA text)
+- **Component `<style>` blocks** — change look of one component (example: Card border in `Card.astro`)
+- **`src/components/shared/DownloadButton.astro`** — build the PDF download button (starter leaves a placeholder on purpose)
+- **`public/cv-pdf/`** — place your PDF file here (e.g. `cv.pdf`)
+
+Demo person in the starter: **Lorem Musterfrau** — replace her with you.
+
+---
+
+## Confetti on the nav pills
+
+`fireConfetti` lives in `src/scripts/cv-global-actions.js` and is loaded globally by the layout. You do **not** need to import it in a component.
+
+Library used: [js-confetti](https://github.com/loonywizard/js-confetti).
+
+Nav pills use `Pill.astro` with a nav `link` (label + href). Optional `confetti` on the link is an **object** passed to `fireConfetti()` — set it in `cv-raw-data.json`. No `confetti` prop → no confetti.
+
+```json
+{
+  "label": "About",
+  "href": "#about",
+  "confetti": { "emojis": ["🎉", "✨", "💥"], "confettiNumber": 80 }
+}
+```
+
+```astro
+<Pill link={link} />
+```
+
+**Defaults** inside `fireConfetti()` when options are empty/partial: emojis `🎉 ✨ 💥`, `confettiNumber: 100`.
+
+### Customise confetti (in `cv-raw-data.json`)
+
+Same knobs as [js-confetti](https://github.com/loonywizard/js-confetti):
+
+**Emojis**
+
+```json
+"confetti": { "emojis": ["🌈", "⚡️", "💥", "✨", "💫", "🌸"] }
+```
+
+**Colors** (colored paper — omit `emojis`)
+
+```json
+"confetti": {
+  "confettiColors": ["#ff0a54", "#ff477e", "#ff7096", "#ff85a1", "#fbb1bd", "#f9bec7"]
+}
+```
+
+**Radius + number**
+
+```json
+"confetti": {
+  "confettiColors": ["#ff0a54", "#ff477e"],
+  "confettiRadius": 6,
+  "confettiNumber": 500
+}
+```
+
+**Combine**
+
+```json
+"confetti": { "emojis": ["🦄"], "emojiSize": 100, "confettiNumber": 30 }
+```
+
+| Option | Type | What it does |
+| ------ | ---- | ------------ |
+| `emojis` | `string[]` | Emoji particles |
+| `emojiSize` | `number` | Size of emoji particles |
+| `confettiColors` | `string[]` | Colored paper (skips default emojis if `emojis` is omitted) |
+| `confettiRadius` | `number` | Size of colored paper pieces |
+| `confettiNumber` | `number` | How many pieces |
+
+---
+
+## Do not edit (unless challenge)
+
+- `src/layouts/Layout.astro` — page shell
+- `src/types/cv.ts` — TypeScript interfaces for the CV data
+- The **DO NOT EDIT** section of `cv-global-styles.css`
+- Component logic (loops / props) — read it to learn; don’t rewrite it for the basic tasks
+
+The PDF **button markup is left as a placeholder on purpose** in `DownloadButton.astro` — the download section is already wired; you add the real `<a>` / button yourself.
+
+---
+
+## Icons
+
+Contact icons use **Lucide** via [`astro-icon`](https://github.com/natemoo-re/astro-icon) (inline SVG at build time, no client JS).
+
+Browse all icons here: **[https://lucide.dev/icons/](https://lucide.dev/icons/)**
+
+To use an icon in a component:
+
+```astro
+---
+import { Icon } from 'astro-icon/components';
+---
+<Icon name="lucide:mail" size={18} />
+```
+
+Replace `mail` with the icon name from the Lucide site (for example `phone`, `map-pin`, `download`).
+
+If you add a **new** Lucide icon name, also list it in `astro.config.mjs` under `integrations → icon → include → lucide`.
+
+- Lucide: ISC license (free for personal and commercial use)
+- astro-icon: MIT license
+
+License texts are kept in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+
+---
+
+## GitHub Project setup (trainers)
+
+Local helper (gitignored): `scripts/setup-github-project.sh`
+
+Creates on an org Project: field **Gruppe** (swimlanes), **18 draft tickets** (5 US + Bonus × 3 Gruppen), and **Size** values. Titles have no `[Gruppe N]` prefix — use the Gruppe field / colors instead.
+
+Requires [`gh`](https://cli.github.com/) (logged in with `project` scope) and `jq`.
+
+```sh
+# Example: Project #6
+./scripts/setup-github-project.sh 6
+```
+
+```sh
+# Any org project number
+./scripts/setup-github-project.sh <project-number>
+```
+
+Afterward in the board UI: **Group by → Gruppe**.  
+Do **not** re-run on a board that already has the tickets — it will create duplicates.
+
+---
+
+## Learn more
+
+- Astro components (props, slots, `<style>`): https://docs.astro.build/en/basics/astro-components/
+- Lucide icons: https://lucide.dev/icons/
+- js-confetti: https://github.com/loonywizard/js-confetti

@@ -1,0 +1,848 @@
+---
+/**
+ * Structure explanation — Astro overview + beginner guide to a .astro file.
+ * German only for now; English page later.
+ */
+import { Icon } from 'astro-icon/components';
+
+type CapTone = 'purple' | 'blue' | 'orange' | 'green';
+
+type Capability = {
+	id: string;
+	title: string;
+	text: string;
+	tone: CapTone;
+};
+
+const capabilities: Capability[] = [
+	{
+		id: 'cap-pages',
+		title: 'Seiten & Routen',
+		text: 'Jede Datei in src/pages/ wird zu einer Adresse im Browser.',
+		tone: 'purple',
+	},
+	{
+		id: 'cap-components',
+		title: 'Bauteile (.astro)',
+		text: 'HTML, CSS und JavaScript (nur beim Erstellen der Seite) in einer Datei — wiederverwendbar.',
+		tone: 'blue',
+	},
+	{
+		id: 'cap-content',
+		title: 'Inhalt',
+		text: 'Texte und Listen aus JSON, Markdown oder Content Collections.',
+		tone: 'orange',
+	},
+	{
+		id: 'cap-styles',
+		title: 'Styles',
+		text: 'CSS nur für ein Bauteil, oder global für die ganze Seite.',
+		tone: 'green',
+	},
+	{
+		id: 'cap-public',
+		title: 'Dateien (public/)',
+		text: 'Bilder, PDFs und andere Dateien: einfach in public/ legen — Astro kopiert sie mit, ohne Extra-Code.',
+		tone: 'purple',
+	},
+	{
+		id: 'cap-islands',
+		title: 'Inseln (andere Frameworks)',
+		text: 'Braucht du etwas Fertiges, das nur als React- oder Vue-Komponente existiert — z. B. einen Datepicker wie react-day-picker? Dann bindest du genau dieses Bauteil als Insel ein. Der Rest der Seite bleibt normales Astro-HTML. Offizielle Integrationen gibt es beispielsweise für React, Vue, Svelte. Angular geht über Community-Integrationen.',
+		tone: 'blue',
+	},
+	{
+		id: 'cap-deploy',
+		title: 'Build & Deploy',
+		text: 'Aus dem Programmcode wird ein Ordner erstellt, den Tools wie GitHub Pages, Netlify usw. weiterverwenden können.',
+		tone: 'orange',
+	},
+];
+
+type Zone = {
+	id: string;
+	tag: string;
+	kind: 'js-build' | 'html' | 'css' | 'js-browser';
+	label: string;
+	hint: string;
+	what: string;
+	code: string;
+	examples?: { code: string; meaning: string }[];
+	note?: string;
+};
+
+const zones: Zone[] = [
+	{
+		id: 'zone-build',
+		tag: '--- … ---',
+		kind: 'js-build',
+		label: 'Oben: JavaScript',
+		hint: 'Daten vorbereiten, nicht im Browser',
+		what: 'Zwischen den drei Strichen. Hier bereitest du Daten vor (Import, Variablen, Props) — einmal beim Erstellen der Seite. Mit { } nutzt du diese Werte im HTML.',
+		code: `---
+import Card from './Card.astro';
+const name = 'Anna';
+---`,
+		examples: [
+			{ code: "import Card from './Card.astro'", meaning: 'andere Datei holen' },
+			{ code: "const name = 'Anna'", meaning: 'Variable machen' },
+			{ code: 'const { email } = Astro.props', meaning: 'Daten annehmen' },
+		],
+		note: 'Brauchst du nichts davon? Dann kannst du diesen Teil leer lassen. Faustregel: Daten vorbereiten → hier oben.',
+	},
+	{
+		id: 'zone-html',
+		tag: '<h1> <p> …',
+		kind: 'html',
+		label: 'Mitte: HTML',
+		hint: 'sichtbare Struktur der Seite',
+		what: 'Die sichtbare Struktur: Überschriften, Text, Bilder, Links. Mit { } holst du einen Wert vom JavaScript-Code.',
+		code: `<h1>Hallo {name}</h1>
+<p>Willkommen auf meiner Seite.</p>`,
+		note: 'Normales HTML. Neu ist nur { }.',
+	},
+	{
+		id: 'zone-css',
+		tag: '<style> … </style>',
+		kind: 'css',
+		label: 'Unten: CSS',
+		hint: 'Aussehen nur für dieses Bauteil',
+		what: 'In einem <style>-Block. Gilt nur für dieses Bauteil, nicht für die ganze Seite.',
+		code: `<style>
+  h1 { color: purple; }
+  p { font-size: 1.1rem; }
+</style>`,
+		note: 'Farbe oder Schrift für die GANZE Seite? → src/styles/cv-global-styles.css',
+	},
+	{
+		id: 'zone-browser',
+		tag: '<script> … </script>',
+		kind: 'js-browser',
+		label: 'Unten: JavaScript',
+		hint: 'im Browser auf Nutzer reagieren',
+		what: 'In einem <script>-Block. Hier reagierst du im Browser auf den Nutzer (z. B. Klicks). Der Code landet im fertigen HTML. Viele Bauteile brauchen keinen <script>-Block.',
+		code: `<script>
+  const btn = document.querySelector('button');
+  btn.addEventListener('click', () => alert('Hi'));
+</script>`,
+		examples: [
+			{ code: "querySelector('button')", meaning: 'Element suchen' },
+			{ code: "addEventListener('click', …)", meaning: 'auf Klick reagieren' },
+			{ code: 'scroll / hashchange', meaning: 'auf Scrollen reagieren' },
+		],
+		note: 'Code für die ganze Seite? → src/scripts/cv-global-actions.js. Faustregel: auf den Nutzer reagieren → hier unten.',
+	},
+];
+
+const kindLabel: Record<Zone['kind'], string> = {
+	'js-build': 'JavaScript',
+	html: 'HTML',
+	css: 'CSS',
+	'js-browser': 'JavaScript',
+};
+
+const toc = [
+	{ href: '#was-ist-astro', label: 'Was ist Astro?' },
+	{ href: '#was-kann-astro', label: 'Was kann Astro?' },
+	...capabilities.map((c) => ({ href: `#${c.id}`, label: c.title })),
+	{ href: '#astro-bauteil', label: 'Ein Astro-Bauteil' },
+	...zones.map((z, i) => ({ href: `#${z.id}`, label: `${i + 1}. ${z.label}` })),
+];
+
+const goalSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/goal.png`;
+---
+
+<article class="explain" id="top">
+	<p class="explain-back">
+		<a href={import.meta.env.BASE_URL}>← Zurück zum CV</a>
+	</p>
+
+	<details class="toc">
+		<summary class="toc-title">Inhalt</summary>
+		<nav aria-label="Inhalt">
+			<ol class="toc-list">
+				{
+					toc.map((item) => (
+						<li>
+							<a href={item.href}>{item.label}</a>
+						</li>
+					))
+				}
+			</ol>
+		</nav>
+	</details>
+
+	<header class="explain-intro" id="was-ist-astro">
+		<img
+			class="explain-goal"
+			src={goalSrc}
+			alt="Lernziel: mit Astro eine klare CV-Website aus Bauteilen bauen"
+			width="1536"
+			height="1024"
+		/>
+		<h1>Was ist Astro?</h1>
+		<p>
+			Astro ist ein Werkzeug, um Websites zu bauen — besonders solche mit viel Inhalt und wenig Schnickschnack:
+			CV, Portfolio, Blog, Docs.
+		</p>
+		<p>Es liefert vor allem schnelles HTML und CSS. JavaScript kommt nur dazu, wo Interaktion wirklich nötig ist.</p>
+		<p>Genau deshalb haben wir Astro gewählt:</p>
+		<ul class="intro-bullets">
+			<li>
+				<strong>Schnell</strong> — wenig JavaScript im Browser, die Seite lädt zügig.
+			</li>
+			<li>
+				<strong>Gut für SEO</strong> — Suchmaschinen bekommen fertiges HTML, nicht erst Inhalt nach schwerem
+				JavaScript.
+			</li>
+		</ul>
+		<p>Du arbeitest mit Astro-Bauteilen.</p>
+		<p>
+			Manchmal gibt es ein fertiges Stück nur für z. B. React, Vue oder Angular — nicht für Astro. Du kannst es
+			trotzdem nutzen: als kleine „Insel“ auf der Astro-Seite.
+		</p>
+	</header>
+
+	<section class="overview" id="was-kann-astro">
+		<h2>Was kann Astro?</h2>
+		<div class="overview-list">
+			{
+				capabilities.map((item, index) => (
+					<details id={item.id} class:list={['cap', `cap--${item.tone}`]}>
+						<summary class="cap-summary">
+							<span class="cap-step">{index + 1}</span>
+							<span class="cap-title">{item.title}</span>
+						</summary>
+						<p class="cap-text">{item.text}</p>
+					</details>
+				))
+			}
+		</div>
+		<p class="overview-project">
+			Dieser CV ist so ein Astro-Projekt: Daten in <code>cv-raw-data.json</code>, Abschnitte als Bauteile,
+			unten die Dateistruktur eines <code>.astro</code>-Bauteils.
+		</p>
+	</section>
+
+	<header class="explain-intro" id="astro-bauteil">
+		<h2>Ein Astro-Bauteil</h2>
+		<p>
+			Eine <code>.astro</code>-Datei hat feste Bestandteile: JavaScript, HTML, CSS. Hier siehst du, was wohin
+			kommt.
+		</p>
+	</header>
+
+	<section class="zone zone--order">
+		<h2><span class="zone-heads">Die Reihenfolge</span></h2>
+		<p>Immer in dieser Reihenfolge:</p>
+		<pre><code>{`---
+// JavaScript (Daten vorbereiten, nicht im Browser)
+---
+
+<!-- HTML (sichtbare Struktur der Seite) -->
+
+<style>  /* CSS (Aussehen nur für dieses Bauteil) */ </style>
+<script> // JavaScript (im Browser auf Nutzer reagieren) </script>`}</code></pre>
+	</section>
+
+	<p class="filemap-hint">Klicke auf einen der farbigen Blöcke — dann siehst du die Erklärung darunter.</p>
+
+	<figure class="filemap" aria-label="Zonen in einer Astro-Datei">
+		{
+			zones.map((zone) => (
+				<a class:list={['filemap-zone', `is-${zone.kind}`]} href={`#${zone.id}`}>
+					<span class="filemap-code">{zone.tag}</span>
+					<span class="filemap-label">{zone.label}</span>
+				</a>
+			))
+		}
+	</figure>
+
+	<p>
+		JavaScript steht zweimal da: oben Daten vorbereiten (nicht im Browser); unten im Browser auf den Nutzer
+		reagieren. Details bei <a href="#zone-build">1</a> und <a href="#zone-browser">4</a>.
+	</p>
+
+	<p class="example-code-link">
+		<a
+			href="https://github.com/kremstaler-digitalhilfe/astro-beginner-cv/blob/main/src/components/ExampleComponent.astro"
+			target="_blank"
+			rel="noopener noreferrer">Code anschauen</a>
+	</p>
+
+	{
+		zones.map((zone, index) => (
+			<details id={zone.id} class:list={['zone', 'zone-acc', `zone--${zone.kind}`]}>
+				<summary class="zone-summary">
+					<span class="zone-step">{index + 1}</span>
+					<span class="zone-heads-wrap">
+						<span class="zone-heads">{zone.label}</span>
+						<span class="zone-hint">({zone.hint})</span>
+					</span>
+					<span class="zone-kind">{kindLabel[zone.kind]}</span>
+					<span class="zone-toggle" aria-hidden="true">
+						<Icon name="lucide:chevron-down" size={18} />
+					</span>
+				</summary>
+
+				<p class="zone-what">{zone.what}</p>
+
+				<pre><code>{zone.code}</code></pre>
+
+				{zone.examples && (
+					<div class="zone-examples">
+						<p class="zone-examples-title">Was kommt hierhin?</p>
+						<ul>
+							{zone.examples.map((ex) => (
+								<li>
+									<code>{ex.code}</code> — {ex.meaning}
+								</li>
+							))}
+						</ul>
+					</div>
+				)}
+
+				{zone.note && (
+					<div class="zone-note">
+						<p>{zone.note}</p>
+					</div>
+				)}
+			</details>
+		))
+	}
+
+	<p class="explain-top">
+		<a href="#top">↑ Nach oben</a>
+	</p>
+</article>
+
+{/* Open the target accordion when jumping via TOC / filemap hash.
+   Zone accordions (1–4) are exclusive: opening one closes the others. */}
+<script>
+	const zoneAccordions = Array.from(document.querySelectorAll('.zone-acc')).filter(
+		(el): el is HTMLDetailsElement => el instanceof HTMLDetailsElement,
+	);
+
+	function closeOtherZones(except: HTMLDetailsElement | null) {
+		for (const acc of zoneAccordions) {
+			if (acc !== except) acc.open = false;
+		}
+	}
+
+	for (const acc of zoneAccordions) {
+		acc.addEventListener('toggle', () => {
+			if (acc.open) closeOtherZones(acc);
+		});
+	}
+
+	function openHashTarget() {
+		const id = location.hash.slice(1);
+		if (!id) return;
+		const el = document.getElementById(id);
+		if (!(el instanceof HTMLDetailsElement)) return;
+		if (el.classList.contains('zone-acc')) closeOtherZones(el);
+		el.open = true;
+	}
+	openHashTarget();
+	window.addEventListener('hashchange', openHashTarget);
+</script>
+
+<style>
+	.explain {
+		max-width: 44rem;
+		margin: var(--space) auto;
+		padding: calc(var(--space) * 1.5);
+		background: var(--paper);
+		border: 0.5px solid var(--grid);
+	}
+
+	.explain-back {
+		margin-bottom: var(--space);
+	}
+
+	.explain-goal {
+		display: block;
+		width: 100%;
+		max-width: 28rem;
+		height: auto;
+		margin: 0 auto 1rem;
+		background: transparent;
+	}
+
+	.toc {
+		margin: 0 0 calc(var(--space) * 1.5);
+		padding: 0.75rem 1rem;
+		background: #fff;
+		border: 2px solid var(--grid);
+		border-radius: 0.75rem;
+	}
+
+	.toc-title {
+		font-family: var(--font-title);
+		font-weight: 700;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.toc-title::-webkit-details-marker {
+		display: none;
+	}
+
+	.toc-title::before {
+		content: '▸ ';
+		color: var(--purple-text);
+	}
+
+	.toc[open] > .toc-title::before {
+		content: '▾ ';
+	}
+
+	.toc[open] > .toc-title {
+		margin-bottom: 0.5rem;
+	}
+
+	.toc-list {
+		margin: 0;
+		padding-left: 1.25rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.toc-list a {
+		color: var(--ink);
+		text-decoration: none;
+		border-bottom: 1px solid transparent;
+	}
+
+	.toc-list a:hover {
+		border-bottom-color: var(--purple);
+		color: var(--purple-text);
+	}
+
+	.explain-intro h1 {
+		font-size: 2rem;
+	}
+
+	.explain-intro p {
+		margin-bottom: 0.65rem;
+	}
+
+	.intro-bullets {
+		margin: 0 0 0.85rem;
+		padding: 0.65rem 0.85rem 0.65rem 1.75rem;
+		background: var(--purple-soft);
+		border-left: 6px solid var(--purple);
+		border-radius: 0.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+
+	.intro-bullets li {
+		line-height: 1.45;
+	}
+
+	.overview {
+		margin: 0 0 calc(var(--space) * 2);
+		padding: 0 0 calc(var(--space) * 1.5);
+		border-bottom: 2px solid var(--grid);
+	}
+
+	.overview h2 {
+		margin-bottom: 0.75rem;
+	}
+
+	.overview-list {
+		margin: 0 0 1rem;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.cap {
+		padding: 0;
+		border-radius: 0.5rem;
+		border-left: 6px solid var(--cap-color);
+		background: var(--cap-soft);
+		scroll-margin-top: 1rem;
+		overflow: hidden;
+	}
+
+	.cap-summary {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.7rem 0.9rem;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.cap-summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.cap-summary::after {
+		content: '▸';
+		margin-left: auto;
+		color: var(--cap-color);
+		font-size: 0.9rem;
+	}
+
+	.cap[open] > .cap-summary::after {
+		content: '▾';
+	}
+
+	.cap-step {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 1.8rem;
+		height: 1.8rem;
+		border-radius: 50%;
+		background: var(--cap-color);
+		color: #fff;
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	.cap-title {
+		font-family: var(--font-title);
+		font-size: 1.05rem;
+		line-height: 1.2;
+		font-weight: 700;
+	}
+
+	.cap-text {
+		margin: 0;
+		padding: 0 0.9rem 0.85rem 3.45rem;
+		line-height: 1.45;
+	}
+
+	.cap--purple {
+		--cap-color: var(--purple-text);
+		--cap-soft: var(--purple-soft);
+	}
+
+	.cap--blue {
+		--cap-color: var(--blue);
+		--cap-soft: #e3eef9;
+	}
+
+	.cap--orange {
+		--cap-color: var(--orange);
+		--cap-soft: #fde8c8;
+	}
+
+	.cap--green {
+		--cap-color: var(--green);
+		--cap-soft: #e3f3e4;
+	}
+
+	.overview-project {
+		margin-bottom: 0.75rem;
+	}
+
+	.explain-top {
+		margin: calc(var(--space) * 0.5) 0 0;
+		padding-top: var(--space);
+		border-top: 2px solid var(--grid);
+		text-align: center;
+	}
+
+	.explain-top a {
+		font-family: var(--font-hand);
+		font-size: 1.25rem;
+		color: var(--ink);
+		text-decoration: none;
+		padding: 0.15rem 0.5rem;
+		background: var(--yellow);
+	}
+
+	.explain-top a:hover {
+		color: var(--purple-text);
+	}
+
+	.explain code {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.85em;
+	}
+
+	#was-ist-astro,
+	#was-kann-astro,
+	#astro-bauteil,
+	.zone {
+		scroll-margin-top: 1rem;
+	}
+
+	.filemap {
+		margin: 0 0 0.5rem;
+		padding: 0.5rem;
+		background: #fff;
+		border: 2px solid var(--grid);
+		border-radius: 0.75rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+
+	.filemap-zone {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.3rem 0.75rem;
+		padding: 0.7rem 0.9rem;
+		border-radius: 0.5rem;
+		border-left: 6px solid var(--zone-color);
+		background: var(--zone-soft);
+		text-decoration: none;
+		color: var(--ink);
+	}
+
+	.filemap-zone:hover {
+		outline: 2px solid var(--zone-color);
+	}
+
+	.filemap-code {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.9rem;
+		font-weight: 600;
+	}
+
+	.filemap-label {
+		font-family: var(--font-title);
+		font-size: 0.95rem;
+		line-height: 1.2;
+		text-align: right;
+	}
+
+	.filemap-hint {
+		display: inline-block;
+		margin: 0 0 0.75rem;
+		padding: 0.15rem 0.35rem;
+		font-family: var(--font-hand);
+		font-size: 1.15rem;
+		line-height: 1.5;
+		color: var(--ink);
+		background: var(--yellow);
+	}
+
+	.example-code-link {
+		margin: 0 0 calc(var(--space) * 1.5);
+	}
+
+	.example-code-link a {
+		font-family: var(--font-hand);
+		font-size: 1.2rem;
+	}
+
+	.is-js-build,
+	.zone--js-build {
+		--zone-color: var(--purple-text);
+		--zone-soft: var(--purple-soft);
+	}
+
+	.is-html,
+	.zone--html {
+		--zone-color: var(--blue);
+		--zone-soft: #e3eef9;
+	}
+
+	.is-css,
+	.zone--css {
+		--zone-color: var(--orange);
+		--zone-soft: #fde8c8;
+	}
+
+	.is-js-browser,
+	.zone--js-browser {
+		--zone-color: var(--green);
+		--zone-soft: #e3f3e4;
+	}
+
+	.zone {
+		margin: 0 0 calc(var(--space) * 1.5);
+		padding: 0 0 0 1rem;
+		border-left: 6px solid var(--zone-color, var(--grid));
+	}
+
+	.zone-acc {
+		padding: 0;
+		border-radius: 0.5rem;
+		background: var(--zone-soft, #fff);
+		overflow: hidden;
+	}
+
+	.zone-summary {
+		display: flex;
+		align-items: flex-start;
+		flex-wrap: nowrap;
+		gap: 0.5rem 0.65rem;
+		padding: 0.75rem 1rem;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.zone-summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.zone-summary::marker {
+		content: none;
+	}
+
+	.zone-heads-wrap {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+
+	.zone-hint {
+		font-family: var(--font-body, inherit);
+		font-size: 0.9rem;
+		font-weight: 500;
+		line-height: 1.25;
+		color: var(--ink);
+		opacity: 0.85;
+	}
+
+	.zone-toggle {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		margin-left: 0.15rem;
+		margin-top: 0.15rem;
+		color: var(--zone-color);
+		transition: transform 0.15s ease;
+	}
+
+	.zone-acc[open] > .zone-summary .zone-toggle {
+		transform: rotate(180deg);
+	}
+
+	.zone-acc[open] > .zone-summary {
+		margin-bottom: 0.25rem;
+	}
+
+	.zone-acc .zone-what,
+	.zone-acc pre,
+	.zone-acc .zone-examples,
+	.zone-acc .zone-note {
+		margin-left: 1rem;
+		margin-right: 1rem;
+	}
+
+	.zone-acc .zone-note {
+		margin-bottom: 1rem;
+	}
+
+	.zone-step {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: 1.8rem;
+		height: 1.8rem;
+		border-radius: 50%;
+		background: var(--zone-color);
+		color: #fff;
+		font-size: 1rem;
+	}
+
+	.zone-heads {
+		line-height: 1.15;
+	}
+
+	.zone-kind {
+		flex-shrink: 0;
+		margin-top: 0.2rem;
+		font-family: var(--font-title);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--ink);
+		background: var(--zone-soft);
+		border-radius: 999px;
+		padding: 0.15rem 0.6rem;
+	}
+
+	.zone-what {
+		margin-bottom: 0.5rem;
+	}
+
+	.explain pre {
+		margin: 0.5rem 0 0.75rem;
+		padding: 0.75rem 1rem;
+		background: #fff;
+		border: 2px solid var(--zone-soft, var(--purple-soft));
+		border-radius: 0.75rem;
+		overflow-x: auto;
+	}
+
+	.explain pre code {
+		font-size: 0.82rem;
+		line-height: 1.5;
+		white-space: pre-wrap;
+		word-break: break-word;
+	}
+
+	.zone-examples {
+		margin: 0 0 0.75rem;
+		padding: 0.65rem 0.85rem;
+		background: var(--zone-soft);
+		border-radius: 0.75rem;
+	}
+
+	.zone-examples-title {
+		margin-bottom: 0.4rem;
+		font-family: var(--font-title);
+		font-weight: 600;
+	}
+
+	.zone-examples ul {
+		margin: 0;
+		padding-left: 1.1rem;
+	}
+
+	.zone-examples li {
+		margin-bottom: 0.35rem;
+	}
+
+	.zone-examples li:last-child {
+		margin-bottom: 0;
+	}
+
+	.zone-examples code {
+		font-size: 0.8rem;
+		word-break: break-word;
+	}
+
+	.zone-note {
+		background: var(--yellow);
+		border-radius: 0.75rem;
+		padding: 0.65rem 0.85rem;
+	}
+
+	.zone-note p {
+		margin-bottom: 0;
+	}
+
+	.zone--order {
+		border-left-color: var(--grid);
+	}
+
+	@media (max-width: 40rem) {
+		.explain {
+			margin: 0;
+			padding: 1rem;
+		}
+	}
+</style>
