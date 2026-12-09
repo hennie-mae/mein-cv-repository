@@ -1,0 +1,20 @@
+{
+  "name": "astro-beginner-cv",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=24.23.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.157",
+    "astro": "^7.4.13",
+    "astro-icon": "^1.2.0",
+    "js-confetti": "^0.13.1"
+  }
+}

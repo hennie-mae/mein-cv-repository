@@ -1,0 +1,38 @@
+---
+/**
+ * Card — white box with a colored border.
+ *
+ * Defaults (--card-border, --card-bg) live in this component's <style>, not global CSS.
+ * Customize one card with the borderColor prop, e.g.:
+ *   <Card borderColor="var(--blue)">...</Card>
+ * or any hex color: borderColor="#5a96d4"
+ */
+import type { CardProps as Props } from '../../types/cv';
+
+const { borderColor, fullWidth = false } = Astro.props;
+
+const style = borderColor ? `--card-border: ${borderColor};` : undefined;
+---
+
+<div class:list={['card', { 'card--full': fullWidth }]} style={style}>
+	<slot />
+</div>
+
+<style>
+	.card {
+		/* Defaults for this component only (override with borderColor prop). */
+		--card-border: var(--purple);
+		--card-bg: #ffffff;
+
+		display: flex;
+		justify-content: center;
+		background: var(--card-bg);
+		border: 2px solid var(--card-border);
+		border-radius: 0.75rem;
+		padding: 0.85rem 1rem;
+	}
+
+	.card--full {
+		width: 100%;
+	}
+</style>
