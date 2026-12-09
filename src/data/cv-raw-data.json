@@ -14,8 +14,8 @@
     "generalInformation": "General Information"
   },
   "person": {
-    "firstName": "Lorem",
-    "lastName": "Musterfrau",
+    "firstName": "Barbara",
+    "lastName": "Banane",
     "jobTitle": "Junior Web Developer",
     "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit — I build simple, clear websites.",
     "email": "lorem.musterfrau@email.com",
