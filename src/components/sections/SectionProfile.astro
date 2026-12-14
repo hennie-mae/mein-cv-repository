@@ -21,9 +21,6 @@ const photoSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${photo.src.rep
 	<div class="profile-intro">
 		<h1 class="profile-name">{person.firstName} {person.lastName}</h1>
 		<p class="profile-title">{person.jobTitle}</p>
-		<Card fullWidth>
-			<ProfileQuote quote={person.quote} />
-		</Card>
 	</div>
 
 	<div class="profile-row">
