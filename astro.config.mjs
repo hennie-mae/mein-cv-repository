@@ -5,7 +5,7 @@ import icon from 'astro-icon';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://hennie-mae.github.io',
-	base: '/finished-cv-example',
+	base: '/mein-cv-repository',
 	integrations: [
 		icon({
 			// Only bundle the Lucide icons we use (keeps builds small)
