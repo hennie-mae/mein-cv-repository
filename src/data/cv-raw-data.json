@@ -16,10 +16,10 @@
   },
   "person": {
     "firstName": "Gabrielle",
-    "lastName": "Herrick",
+    "lastName": "Herrick, BA",
     "email": "gaby.herrick@gmail.com",
-    "phone": "+43 -",
-    "address": "--, 8075 Hart-bei-Graz"
+    "phone": "+43 650 ***",
+    "address": "***, 8075 Hart-bei-Graz"
   },
   "photo": {
     "src": "/images/me.png",
@@ -29,12 +29,12 @@
     {
       "label": "About",
       "href": "#about",
-      "confetti": { "emojis": ["✨"], "emojiSize": 15, "confettiNumber": 600 }
+      "confetti": { "emojis": ["✨"], "emojiSize": 15, "confettiNumber": 200 }
     },
     {
       "label": "Education",
       "href": "#education",
-      "confetti": { "emojis": ["📚", "🎓"], "emojiSize": 30, "confettiNumber": 40 }
+      "confetti": { "emojis": ["📚", "🎓"], "emojiSize": 25, "confettiNumber": 60 }
     },
     {
       "label": "Professional Experience",
@@ -48,12 +48,12 @@
     {
       "label": "Key facts",
       "href": "#key-facts",
-      "confetti": { "emojis": ["💡", "⚡️", "🗝️"], "emojiSize": 30, "confettiNumber": 60 }
+      "confetti": { "emojis": ["💡", "⚡️", "🗝️"], "emojiSize": 25, "confettiNumber": 60 }
     },
     {
       "label": "Download",
       "href": "#cv-download",
-      "confetti": { "emojis": ["✨"], "emojiSize": 40, "confettiNumber": 40}
+      "confetti": { "emojis": ["✨"], "emojiSize": 25, "confettiNumber": 60}
     }
   ],
   "education": [
@@ -65,14 +65,14 @@
       "description": "Basics in software development and practical introduction to Python\n Introduction to functions and setup of networks\n Insights into IT-professions"
     },
     {
-      "degree": "Bachelor degree Transcultural Communication",
+      "degree": "Bachelor's Degree Transcultural Communication",
       "school": "University of Graz",
       "start": "2015-10",
       "end": "2021-08",
       "description": "Language combination: German, English, and French"
     },
     {
-      "degree": "School education",
+      "degree": "School Education",
       "school": "BG GIBS - Graz International Bilingual School",
       "start": "09-2006",
       "end": "06-2024",
@@ -81,7 +81,7 @@
   ],
   "experience": [
     {
-      "role": "Sales employee",
+      "role": "Sales Employee",
       "company": "Hofer KG",
       "start": "2023-12 till 04/2026",
       "end": "2020/11 till 08/2021",
@@ -103,7 +103,7 @@
     }
   ],
   "skills": ["Apple iWork", "Microsoft Office", "Python", "Touch-typing", "Use of AI-models"],
-  "softSkills": ["Analytical thinking", "Solution- based work method", "Strong organisational skills"],
+  "softSkills": ["Analytical thinking", "Solution-based work method", "Strong organisational skills", "Team player"],
   "languages": [
     { "name": "German", "level": "Native" },
     { "name": "English", "level": "Native" },
