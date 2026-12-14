@@ -115,9 +115,14 @@
     { "label": "Driving license", "value": "Classes A and B" }
   ],
   "cvDownload": {
-    "heading": "Download my CV",
-    "buttonLabel": "Open PDF",
+    "heading": "Download Lebenslauf",
+    "buttonLabel": "PDF öffnen",
     "file": "/cv-pdf/cv.pdf"
+  },
+  "cvDownloadEN": {
+    "heading": "Download my cv",
+    "buttonLabel": "Open PDF",
+    "file": "/cv-pdf/cvEN.pdf"
   },
   "footer": {
     "backToTop": {

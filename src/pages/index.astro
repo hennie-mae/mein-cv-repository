@@ -10,6 +10,7 @@ import Languages from '../components/shared/Languages.astro';
 import GeneralInformation from '../components/shared/GeneralInformation.astro';
 import SectionKeyFacts from '../components/sections/SectionKeyFacts.astro';
 import SectionCvDownload from '../components/sections/SectionCvDownload.astro';
+import SectionCvDownloadEn from '../components/sections/SectionCvDownloadEn.astro';
 import SectionFooter from '../components/sections/SectionFooter.astro';
 import cv from '../data/cv-raw-data.json';
 ---
@@ -33,6 +34,11 @@ import cv from '../data/cv-raw-data.json';
 			heading={cv.cvDownload.heading}
 			buttonLabel={cv.cvDownload.buttonLabel}
 			file={cv.cvDownload.file}
+		/>
+				<SectionCvDownloadEn
+			heading={cv.cvDownloadEN.heading}
+			buttonLabel={cv.cvDownloadEN.buttonLabel}
+			file={cv.cvDownloadEN.file}
 		/>
 		<SectionFooter backToTop={cv.footer.backToTop} />
 	</main>

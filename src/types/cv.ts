@@ -68,6 +68,12 @@ export interface CvDownloadData {
 	file: string;
 }
 
+export interface CvDownloadData {
+	heading: string;
+	buttonLabel: string;
+	file: string;
+}
+
 /* Props each component receives (from index.astro) */
 
 export interface NavbarProps {
