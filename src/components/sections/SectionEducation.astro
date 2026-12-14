@@ -22,7 +22,8 @@ const { title, items } = Astro.props;
 					<p class="education-meta">
 						{entry.start} – {entry.end}
 					</p>
-					<p>{entry.description}</p>
+					<p class="education-description">
+						{entry.description}</p>
 				</li>
 			))
 		}
@@ -67,5 +68,8 @@ const { title, items } = Astro.props;
 
 	.education-item p {
 		margin: 0;
+	}
+	.education-description {
+		white-space: pre-line;
 	}
 </style>

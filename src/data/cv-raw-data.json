@@ -1,36 +1,42 @@
 {
   "cvLanguage": "en",
   "meta": {
-    "pageTitle": "Barbara Banane — CV"
+    "pageTitle": "Gabrielle Herrick — CV"
   },
   "ariaNavbarLabel": "Main",
   "sectionTitles": {
-    "experience": "Professional Experience",
     "education": "Education",
+    "experience": "Professional Experience",
     "keyFacts": "Key facts",
     "skills": "Skills",
     "softSkills": "Soft Skills",
     "languages": "Languages",
-    "generalInformation": "General Information"
+    "generalInformation": "General Information",
+    "download": "Download"
   },
   "person": {
-    "firstName": "Barbara",
-    "lastName": "Banane",
-    "jobTitle": "Junior Web Developer",
+    "firstName": "Gabrielle",
+    "lastName": "Herrick",
+    "jobTitle": "--",
     "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit — I build simple, clear websites.",
-    "email": "lorem.musterfrau@email.com",
-    "phone": "+43 664 1234567",
-    "address": "Lorem ipsum 12, 8010 Graz"
+    "email": "gaby.herrick@gmail.com",
+    "phone": "+43 -",
+    "address": "--, 8075 Hart-bei-Graz"
   },
   "photo": {
     "src": "/images/me.png",
-    "alt": "Stylized avatar of Lorem Musterfrau, a woman with curly brown hair and round black glasses"
+    "alt": "CV photo of Gabrielle Herrick, a woman with short brown hair and square glasses"
   },
   "navigationElement": [
     {
       "label": "About",
       "href": "#about",
       "confetti": { "emojis": ["✨"], "emojiSize": 15, "confettiNumber": 800 }
+    },
+    {
+      "label": "Education",
+      "href": "#education",
+      "confetti": { "emojis": ["📚", "🎓"], "emojiSize": 40, "confettiNumber": 40 }
     },
     {
       "label": "Professional Experience",
@@ -42,23 +48,53 @@
       }
     },
     {
-      "label": "Education",
-      "href": "#education",
-      "confetti": { "emojis": ["📚", "🎓"], "emojiSize": 40, "confettiNumber": 40 }
-    },
-    {
       "label": "Key facts",
       "href": "#key-facts",
       "confetti": { "emojis": ["💡", "⚡️", "🗝️"], "confettiNumber": 60 }
+    },
+    {
+      "label": "Download",
+      "href": "#cv-download",
+      "confetti": { "emojis": ["✨"], "emojiSize": 40, "confettiNumber": 40}
+    }
+  ],
+  "education": [
+    {
+      "degree": "Technical Qualification Coding & More",
+      "school": "ZAM Graz / Orientation course for technical professions",
+      "start": "2026-10",
+       "end": "now",
+      "description": "Basics in software development and practical introduction to Python\n Introduction to functions and setup of networks\n Insights into IT-professions"
+    },
+    {
+      "degree": "Bachelor degree Transkuturelle Kommunikation",
+      "school": "University of Graz",
+      "start": "2015-10",
+      "end": "2021-08",
+      "description": "Language combination: German, English, and French"
+    },
+    {
+      "degree": "School education",
+      "school": "BG GIBS - Graz International Bilingual School",
+      "start": "09-2006",
+      "end": "06-2024",
+      "description": "Final exams passed with distinction"
     }
   ],
   "experience": [
     {
-      "role": "Intern Web Developer",
-      "company": "Beispiel GmbH",
-      "start": "2024-03",
-      "end": "2024-08",
-      "description": "Built landing pages with HTML and CSS, and fixed small UI bugs."
+      "role": "Sales employee",
+      "company": "Hofer KG",
+      "start": "2023-12 till 04/2026",
+      "end": "2020/11 till 08/2021",
+      "description": "Processing of point-of-sale transactions\n Managing the bakery section\n Stock and inventory control"
+    },
+    {
+      "role": "PR Editor",
+      "company": "Hagleitner Hygiene Interational GmbH",
+      "start": "2023-04",
+      "end": "2024-09",
+      "description": "Writing advertisement texts \n Coordination and implementation of the media plan \n Translation internal and external documents"
     },
     {
       "role": "Retail Associate",
@@ -68,26 +104,16 @@
       "description": "Customer service and day-to-day team coordination."
     }
   ],
-  "education": [
-    {
-      "degree": "Web Development Course",
-      "school": "Digitalhilfe Academy",
-      "start": "2025-01",
-      "end": "2025-06",
-      "description": "HTML, CSS, JavaScript, and building a personal CV site."
-    }
-  ],
   "skills": ["HTML", "CSS", "JavaScript", "Lorem ipsum"],
   "softSkills": ["Teamwork", "Communication", "Problem solving", "Lorem ipsum"],
   "languages": [
     { "name": "German", "level": "Native" },
-    { "name": "English", "level": "B2" }
+    { "name": "English", "level": "Native" }
   ],
   "generalInformation": [
-    { "label": "Nationality", "value": "Lorem ipsum" },
-    { "label": "Birthdate", "value": "1995-06-15" },
-    { "label": "Driving license", "value": "Class B" },
-    { "label": "Status", "value": "Lorem ipsum" }
+    { "label": "Nationality", "value": "Austrian" },
+    { "label": "Birthdate", "value": "1996-09-07" },
+    { "label": "Driving license", "value": "Classes A and B" }
   ],
   "cvDownload": {
     "heading": "Download my CV",
