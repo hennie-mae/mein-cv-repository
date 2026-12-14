@@ -4,7 +4,7 @@ import icon from 'astro-icon';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://kremstaler-digitalhilfe.github.io',
+	site: 'https://hennie-mae.github.io',
 	base: '/astro-beginner-cv',
 	integrations: [
 		icon({
