@@ -29,12 +29,12 @@
     {
       "label": "About",
       "href": "#about",
-      "confetti": { "emojis": ["✨"], "emojiSize": 15, "confettiNumber": 800 }
+      "confetti": { "emojis": ["✨"], "emojiSize": 15, "confettiNumber": 600 }
     },
     {
       "label": "Education",
       "href": "#education",
-      "confetti": { "emojis": ["📚", "🎓"], "emojiSize": 40, "confettiNumber": 40 }
+      "confetti": { "emojis": ["📚", "🎓"], "emojiSize": 30, "confettiNumber": 40 }
     },
     {
       "label": "Professional Experience",
@@ -48,7 +48,7 @@
     {
       "label": "Key facts",
       "href": "#key-facts",
-      "confetti": { "emojis": ["💡", "⚡️", "🗝️"], "confettiNumber": 60 }
+      "confetti": { "emojis": ["💡", "⚡️", "🗝️"], "emojiSize": 30, "confettiNumber": 60 }
     },
     {
       "label": "Download",
@@ -65,7 +65,7 @@
       "description": "Basics in software development and practical introduction to Python\n Introduction to functions and setup of networks\n Insights into IT-professions"
     },
     {
-      "degree": "Bachelor degree Transkuturelle Kommunikation",
+      "degree": "Bachelor degree Transcultural Communication",
       "school": "University of Graz",
       "start": "2015-10",
       "end": "2021-08",
@@ -95,18 +95,19 @@
       "description": "Writing advertisement texts \n Coordination and implementation of the media plan \n Translation internal and external documents"
     },
     {
-      "role": "Retail Associate",
-      "company": "Shop AG",
-      "start": "2022-01",
-      "end": "2024-02",
-      "description": "Customer service and day-to-day team coordination."
+      "role": "Office Manager",
+      "company": "Schantl ITH Immobilientreuhand GmbH",
+      "start": "2021-09",
+      "end": "2022-06",
+      "description": "Receptionist duties \n Maintenance of the website and social media accounts n\ Property management of three appartment buildings"
     }
   ],
-  "skills": ["HTML", "CSS", "JavaScript", "Lorem ipsum"],
-  "softSkills": ["Teamwork", "Communication", "Problem solving", "Lorem ipsum"],
+  "skills": ["Apple iWork", "Microsoft Office", "Python", "Touch-typing", "Use of AI-models"],
+  "softSkills": ["Analytical thinking", "Solution- based work method", "Strong organisational skills"],
   "languages": [
     { "name": "German", "level": "Native" },
-    { "name": "English", "level": "Native" }
+    { "name": "English", "level": "Native" },
+    { "name": "French", "level": "B2" }
   ],
   "generalInformation": [
     { "label": "Nationality", "value": "Austrian" },
